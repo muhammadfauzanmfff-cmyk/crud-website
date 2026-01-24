@@ -1,8 +1,7 @@
-const express = require('express');
-const cors = require ('cors');
+const express = require("express");
+const cors = require("cors");
 const app = express();
-const userRouter = require('./routes/userRoutes');
-
+const userRouter = require("./routes/userRoutes");
 
 //
 app.use(cors());

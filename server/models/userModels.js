@@ -11,7 +11,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     unique: true,
     required: true,
-    lowecase: true,
+    lowercase: true,
     trim: true,
   },
 

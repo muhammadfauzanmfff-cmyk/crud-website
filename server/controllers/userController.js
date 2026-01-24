@@ -9,9 +9,10 @@ exports.getStats = async (req, res) => {
 
     res.json({ total, active, inactive });
   } catch (error) {
-    res
-      .status(500)
-      .json({ message: "Error fetch statistics", error: error.message });
+    res.status(500).json({
+      message: "Error fetch statistics",
+      error: error.message,
+    });
   }
 };
 
@@ -46,7 +47,7 @@ exports.searchUsers = async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({
-      message: "Error fetch users",
+      message: "Error fetch Users",
       error: error.message,
     });
   }
@@ -75,7 +76,7 @@ exports.getUsers = async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({
-      message: "Error fetch users",
+      message: "Error Fetching User",
       error: error.message,
     });
   }
@@ -89,7 +90,7 @@ exports.getUserById = async (req, res) => {
     res.json(user);
   } catch (error) {
     res.status(500).json({
-      message: "Error fetch users",
+      message: "Error get User",
       error: error.message,
     });
   }
@@ -121,7 +122,7 @@ exports.createUser = async (req, res) => {
     res.status(201).json(user);
   } catch (error) {
     res.status(500).json({
-      message: "Error fetch users",
+      message: "Error create User",
       error: error.message,
     });
   }
@@ -149,7 +150,22 @@ exports.updateUser = async (req, res) => {
     res.json(user);
   } catch (error) {
     res.status(500).json({
-      message: "Error fetch users",
+      message: "Error updating",
+      error: error.message,
+    });
+  }
+};
+
+//
+exports.deleteUser = async (req, res) => {
+  try {
+    const user = await User.findByIdAndDelete(req.params.id);
+
+    if (!user) return res.status(404).json({ message: "user not found" });
+    res.json({ message: "user delete succesfully", succes: true });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error delete user",
       error: error.message,
     });
   }
